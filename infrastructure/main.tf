@@ -10,11 +10,8 @@ terraform {
 provider "docker" {}
 
 resource "docker_image" "taskflow" {
-  name = "taskflow:v1"
-  build {
-    context = ".."
-    tag     = ["taskflow:v1"]
-  }
+  name         = "taskflow:v1"
+  keep_locally = true
 }
 
 resource "docker_container" "taskflow" {

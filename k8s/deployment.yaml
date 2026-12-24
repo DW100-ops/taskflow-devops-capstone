@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: taskflow
-          image: ghcr.io/dw100-ops/taskflow:v1.0.0
+          image: ghcr.io/dw100-ops/taskflow:v1.0.7
           ports:
             - containerPort: 5000
           readinessProbe:
