@@ -77,4 +77,5 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/taskflow:${{ github.ref_name }}
+          tags: ghcr.io/dw100-ops/taskflow:${{ github.ref_name }}
+
