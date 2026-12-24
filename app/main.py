@@ -1,6 +1,6 @@
 from flask import Flask, jsonify, render_template, request
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder="../templates")
 
 tasks = [
     {"id": 1, "title": "Learn Docker", "status": "Pending"},
