@@ -1,14 +1,9 @@
-FROM python:3.11-slim
-
-RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
+FROM python:3.11-alpine
 
 WORKDIR /app
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-
-RUN pip install --no-cache-dir --upgrade pip setuptools wheel jaraco.context
-
 
 COPY app/ ./app/
 COPY templates/ ./templates/
