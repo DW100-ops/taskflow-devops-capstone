@@ -4,23 +4,24 @@ app = Flask(__name__)
 
 tasks = [
     {"id": 1, "title": "Learn Docker", "status": "Pending"},
-    {"id": 2, "title": "Learn GitHub Actions", "status": "Completed"}
+    {"id": 2, "title": "Learn GitHub Actions", "status": "Completed"},
 ]
+
 
 @app.route("/")
 def home():
     return render_template("index.html", tasks=tasks)
 
+
 @app.route("/health")
 def health():
-    return jsonify({
-        "status": "healthy",
-        "application": "TaskFlow"
-    }), 200
+    return jsonify({"status": "healthy", "application": "TaskFlow"}), 200
+
 
 @app.route("/tasks", methods=["GET"])
 def get_tasks():
     return jsonify(tasks)
+
 
 @app.route("/tasks", methods=["POST"])
 def create_task():
@@ -30,10 +31,11 @@ def create_task():
     task = {
         "id": max([t["id"] for t in tasks], default=0) + 1,
         "title": data["title"],
-        "status": "Pending"
+        "status": "Pending",
     }
     tasks.append(task)
     return jsonify(task), 201
+
 
 @app.route("/tasks/<int:task_id>", methods=["DELETE"])
 def delete_task(task_id):
@@ -43,6 +45,7 @@ def delete_task(task_id):
         return jsonify({"error": "Task not found"}), 404
     tasks = [t for t in tasks if t["id"] != task_id]
     return jsonify({"message": "Task deleted"}), 200
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
