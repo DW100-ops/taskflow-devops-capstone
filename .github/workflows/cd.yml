@@ -51,6 +51,7 @@ jobs:
           ignore-unfixed: true
           severity: 'CRITICAL'
 
+
       - name: Generate SBOM with Syft
         uses: anchore/sbom-action@v0
         with:
